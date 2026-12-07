@@ -52,6 +52,29 @@ button{
   opacity:0 !important;
   pointer-events:none !important;
 }
+.payment-box{
+  border:1px solid #c8e6c9;
+  border-radius:10px;
+  padding:14px;
+  margin:16px 0;
+}
+.payment-box h2{margin:0 0 8px;font-size:1.2rem}
+.balance-box{
+  background:#e8f5e9;
+  border-radius:10px;
+  padding:12px;
+  margin:12px 0;
+  line-height:1.6;
+}
+.revolut-button{
+  display:inline-block;
+  background:#191c1f;
+  color:#fff;
+  padding:12px 16px;
+  border-radius:10px;
+  font-weight:700;
+  text-decoration:none;
+}
 </style>
 </head>
 
@@ -70,6 +93,28 @@ button{
   <div><strong>Общо:</strong> 8.00 €</div>
 </div>
 
+<section class="payment-box" aria-labelledby="payment-title">
+  <h2 id="payment-title">💳 Плащане</h2>
+
+  <p>За потвърждение на поръчката се заплаща <strong>гаранция от 5 € чрез Revolut</strong>. Гаранцията се приспада изцяло от цената на продукта.</p>
+
+  <p><strong>Сложете име и фамилия</strong><br>
+  В описанието на превода въведете същото име и фамилия, които посочвате във формата за поръчка.</p>
+
+  <div class="balance-box">
+    Цена на продукта: <strong>8.00 €</strong><br>
+    Гаранция: <strong>5.00 €</strong><br>
+    При получаване с наложен платеж: <strong>3.00 € + куриерска услуга</strong>
+  </div>
+
+  <a href="https://revolut.me/mranpetrov"
+     target="_blank"
+     rel="noopener"
+     class="revolut-button">Плати гаранция 5 € с Revolut</a>
+
+  <p class="small">В Revolut въведете 5 €. След плащането се върнете тук и изпратете формата за поръчка.</p>
+</section>
+
 <form action="https://api.web3forms.com/submit" method="POST" id="orderForm">
 
   <input type="hidden" name="access_key" value="5e916cd2-7828-4c91-acdc-0a675769269f">
@@ -82,12 +127,12 @@ button{
   <input type="hidden" name="total" value="8.00 €">
   <input type="hidden" name="offer" value="1 бр × 50 ml за 8€">
 
-  <input type="hidden" name="redirect" value="https://minoxidilbg.com/minoxidil-2-50/thanks.html?qty=3">
+  <input type="hidden" name="redirect" value="https://minoxidilbg.com/minoxidil-2-50/thanks.html?qty=1">
 
   <!-- Honeypot anti-spam -->
   <input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" autocomplete="off">
 
-  <label for="name">Име</label>
+  <label for="name">Име и фамилия</label>
   <input id="name" type="text" name="name" required>
 
   <label for="phone">Телефон</label>
